@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nexora - Premium Reels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --glass-bg: rgba(20, 20, 25, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-blue: #00d2ff;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background-color: #000; overflow: hidden; font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* --- TOP NAV --- */
+        .top-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 25px; background: var(--glass-bg); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color); position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+        }
+        .top-nav a { color: #b0b0b0; font-size: 20px; text-decoration: none; }
+
+        /* --- FOOTER NAV --- */
+        .footer-container {
+            position: fixed; bottom: 25px; width: 100%;
+            display: flex; justify-content: center; z-index: 1000;
+        }
+        .footer-nav {
+            display: flex; justify-content: space-around; align-items: center;
+            width: 90%; max-width: 450px; background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px); border: 1px solid var(--border-color);
+            border-radius: 30px; padding: 12px 0;
+        }
+        .footer-nav a { color: #888; font-size: 18px; text-decoration: none; }
+        .footer-nav a.active { color: #fff; }
+        .plus-btn {
+            background: linear-gradient(135deg, #3a3a4a 0%, #1a1a1a 100%);
+            width: 50px; height: 50px; display: flex; justify-content: center;
+            align-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+            font-size: 24px !important; margin-top: -10px;
+        }
+
+        /* --- REELS CONTAINER --- */
+        .reels-container {
+            height: 100vh; overflow-y: scroll;
+            scroll-snap-type: y mandatory; scrollbar-width: none;
+        }
+        .reels-container::-webkit-scrollbar { display: none; }
+
+        .reel-video-container {
+            height: 100vh; width: 100%;
+            scroll-snap-align: start; scroll-snap-stop: always;
+            position: relative; background: #000;
+        }
+        video { height: 100%; width: 100%; object-fit: cover; }
+
+        /* --- OVERLAY & ACTIONS --- */
+        .overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 20px; background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex; justify-content: space-between; align-items: flex-end;
+            padding-bottom: 110px; z-index: 10;
+        }
+
+        .side-actions { 
+            display: flex; flex-direction: column; align-items: center; 
+            gap: 22px; margin-right: 5px; 
+        }
+
+        /* Bada Icon Design */
+        .icon-box {
+            width: 54px; height: 54px; /* Size increased */
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 5px; transition: 0.2s;
+        }
+        
+        .action-item { text-align: center; color: white; cursor: pointer; }
+        .action-item i { font-size: 24px; } /* Icon size increased */
+        .action-item span { font-size: 13px; font-weight: 600; display: block; }
+
+        /* Like Animation */
+        .liked .icon-box { 
+            background: rgba(255, 71, 87, 0.2); 
+            border-color: #ff4757; color: #ff4757; 
+            transform: scale(1.1);
+        }
+
+        /* Comment Modal */
+        #commentModal {
+            position: fixed; bottom: -100%; left: 0; width: 100%; height: 65%;
+            background: #0f172a; border-radius: 25px 25px 0 0;
+            z-index: 2000; transition: 0.4s ease; display: flex; flex-direction: column;
+        }
+        #commentModal.open { bottom: 0; }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <h2 style="margin:0; font-size: 1.1rem; letter-spacing: 2px;">NEXORA</h2>
+        <div style="display: flex; gap: 20px;">
+            <a href="wallet.html"><i class="fa-solid fa-wallet"></i></a>
+            <a href="notifications.html"><i class="fa-solid fa-bell"></i></a>
+        </div>
+    </header>
+
+    <div class="reels-container" id="reelsMain">
+        
+        <div class="reel-video-container" id="reel1">
+            <video loop playsinline onclick="togglePlay(this)">
+                <source src="video1.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <div class="reel-details">
+                    <p style="font-weight: bold; margin-bottom: 5px; color: white;">@Nexora_Creator</p>
+                    <p style="color: #ccc; font-size: 14px;">First premium reel experience! #DarkUI</p>
+                </div>
+                <div class="side-actions">
+                    <div class="action-item" onclick="handleLike(this, 'reel1')">
+                        <div class="icon-box"><i class="fa-solid fa-heart"></i></div>
+                        <span class="l-count">0</span>
+                    </div>
+                    <div class="action-item" onclick="openComments('reel1')">
+                        <div class="icon-box"><i class="fa-solid fa-comment"></i></div>
+                        <span class="c-count">0</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="icon-box"><i class="fa-solid fa-share"></i></div>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reel-video-container" id="reel2">
+            <video loop playsinline onclick="togglePlay(this)">
+                <source src="video2.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <div class="reel-details">
+                    <p style="font-weight: bold; margin-bottom: 5px; color: white;">@Tech_Nexora</p>
+                    <p style="color: #ccc; font-size: 14px;">Glassmorphism design is future. 🚀</p>
+                </div>
+                <div class="side-actions">
+                    <div class="action-item" onclick="handleLike(this, 'reel2')">
+                        <div class="icon-box"><i class="fa-solid fa-heart"></i></div>
+                        <span class="l-count">0</span>
+                    </div>
+                    <div class="action-item" onclick="openComments('reel2')">
+                        <div class="icon-box"><i class="fa-solid fa-comment"></i></div>
+                        <span class="c-count">0</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="icon-box"><i class="fa-solid fa-share"></i></div>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-container">
+        <nav class="footer-nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+            <a href="reels.html" class="active"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="upload.html" class="plus-btn"><i class="fa-solid fa-plus"></i></a>
+            <a href="subscription.html"><i class="fa-solid fa-gem"></i></a>
+            <a href="profile.html"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+
+    <div id="commentModal">
+        <div style="padding: 20px; border-bottom: 1px solid #334155; color: white;">
+            <b>Comments</b>
+            <span style="float:right; cursor:pointer;" onclick="closeComments()">✕</span>
+        </div>
+        <div id="commentList" style="flex:1; padding:20px; color: white; overflow-y: auto;">
+            <p style="color: #64748b; text-align: center;">No comments yet.</p>
+        </div>
+        <div style="padding: 15px; background: #1e293b; display: flex; gap: 10px;">
+            <input type="text" id="commentInput" placeholder="Add comment..." style="flex:1; background: #0f172a; border: none; padding: 12px; border-radius: 10px; color: white; outline: none;">
+            <button onclick="postComment()" style="background: var(--accent-blue); border: none; padding: 0 20px; border-radius: 10px; font-weight: bold;">Post</button>
+        </div>
+    </div>
+
+    <script>
+        // Data management for each reel
+        let reelData = {
+            'reel1': { likes: 0, comments: [], liked: false },
+            'reel2': { likes: 0, comments: [], liked: false }
+        };
+        let currentReelId = '';
+
+        function togglePlay(video) {
+            video.paused ? video.play() : video.pause();
+        }
+
+        function handleLike(el, id) {
+            let data = reelData[id];
+            data.liked = !data.liked;
+            data.likes = data.liked ? data.likes + 1 : data.likes - 1;
+            
+            el.classList.toggle('liked');
+            el.querySelector('.l-count').innerText = data.likes;
+        }
+
+        function openComments(id) {
+            currentReelId = id;
+            document.getElementById('commentModal').classList.add('open');
+            renderComments();
+        }
+
+        function closeComments() {
+            document.getElementById('commentModal').classList.remove('open');
+        }
+
+        function postComment() {
+            let input = document.getElementById('commentInput');
+            if(input.value.trim() !== "") {
+                reelData[currentReelId].comments.push(input.value);
+                document.querySelector(`#${currentReelId} .c-count`).innerText = reelData[currentReelId].comments.length;
+                input.value = "";
+                renderComments();
+            }
+        }
+
+        function renderComments() {
+            let list = document.getElementById('commentList');
+            let comments = reelData[currentReelId].comments;
+            if(comments.length === 0) {
+                list.innerHTML = '<p style="color: #64748b; text-align: center;">No comments yet.</p>';
+            } else {
+                list.innerHTML = comments.map(c => `<div style="margin-bottom:12px; font-size:14px;"><b>You:</b> ${c}</div>`).join('');
+            }
+        }
+
+        // Auto Play/Pause logic on scroll
+        const container = document.getElementById('reelsMain');
+        container.addEventListener('scroll', () => {
+            document.querySelectorAll('video').forEach(v => {
+                let rect = v.getBoundingClientRect();
+                if(rect.top >= 0 && rect.top < window.innerHeight / 2) v.play();
+                else v.pause();
+            });
+        });
+    </script>
+</body>
+</html>

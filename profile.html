@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nexora Profile - Full Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --glass-bg: rgba(20, 20, 25, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-blue: #00d2ff;
+        }
+
+        body {
+            margin: 0; background: radial-gradient(circle at top, #1a1a2e 0%, #0a0a0c 100%);
+            color: white; font-family: 'Segoe UI', sans-serif; padding-bottom: 120px; min-height: 100vh;
+        }
+
+        /* --- TOP NAV --- */
+        .top-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 25px; background: var(--glass-bg); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000;
+        }
+        .top-nav h2 { margin:0; font-size: 1.2rem; letter-spacing: 1px; font-weight: 800; }
+        .top-nav a { color: #b0b0b0; font-size: 20px; text-decoration: none; }
+
+        /* --- PROFILE HEADER --- */
+        .profile-header { text-align: center; margin-top: 30px; }
+        .channel-icon {
+            width: 90px; height: 90px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), #9d50bb);
+            margin: 0 auto 15px; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; border: 2px solid var(--border-color);
+        }
+        .channel-name { font-size: 24px; font-weight: 700; margin: 5px 0; }
+        .view-channel { color: var(--accent-blue); text-decoration: none; font-size: 14px; opacity: 0.8; font-weight: 500; }
+
+        /* --- MAIN CONTENT BOX --- */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color); border-radius: 25px;
+            margin: 25px 15px; padding: 20px;
+        }
+
+        .action-row {
+            display: flex; justify-content: space-around; padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color); margin-bottom: 15px;
+        }
+        .action-item { text-align: center; color: #eee; text-decoration: none; font-size: 12px; }
+        .action-item i { display: block; font-size: 24px; margin-bottom: 8px; color: var(--accent-blue); }
+
+        .menu-list { list-style: none; padding: 0; margin: 0; }
+        .menu-item {
+            display: flex; align-items: center; padding: 15px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            text-decoration: none; color: #ddd; font-size: 15px; cursor: pointer;
+        }
+        .menu-item i { width: 35px; font-size: 18px; color: #aaa; }
+
+        .playlist-box { background: rgba(0, 0, 0, 0.2); border-radius: 20px; padding: 15px; margin-top: 15px; }
+        .playlist-title { font-size: 16px; margin-bottom: 15px; display: block; font-weight: 600; color: #fff; }
+        .thumb-small { width: 50px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: flex-end; z-index: 2000;
+        }
+        .modal-content {
+            width: 100%; max-width: 500px; background: #0f172a; border-radius: 30px 30px 0 0;
+            padding: 25px; border-top: 1px solid var(--border-color);
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        .btn-option { width: 100%; padding: 15px; border-radius: 15px; margin-top: 10px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--border-color); }
+        .btn-primary { background: var(--accent-blue); color: #000; border: none; }
+        .btn-outline { background: transparent; color: white; border: 1px dashed var(--accent-blue); }
+        
+        .nex-input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: white; margin-bottom: 12px; outline: none; box-sizing: border-box; }
+
+        /* --- FOOTER --- */
+        .footer-container { position: fixed; bottom: 25px; width: 100%; display: flex; justify-content: center; z-index: 1000; }
+        .footer-nav { display: flex; justify-content: space-around; align-items: center; width: 90%; max-width: 450px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 30px; padding: 12px 0; }
+        .footer-nav a { color: #888; font-size: 18px; text-decoration: none; }
+        .plus-btn { background: linear-gradient(135deg, #3a3a4a 0%, #1a1a1a 100%); width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); font-size: 24px !important; margin-top: -10px; color: white; }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <h2>NEXORA</h2>
+        <div style="display: flex; gap: 20px;">
+            <a href="wallet.html"><i class="fa-solid fa-wallet"></i></a>
+            <a href="notifications.html"><i class="fa-solid fa-bell"></i></a>
+        </div>
+    </header>
+
+    <div class="profile-header">
+        <div class="channel-icon"><i class="fa-solid fa-user"></i></div>
+        <div class="channel-name">Aapka Channel</div>
+        <a href="view-channel.html" class="view-channel">View Channel <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></a>
+    </div>
+    
+    <div class="glass-box">
+        <div class="action-row">
+            <a href="downloads.html" class="action-item"><i class="fa-solid fa-download"></i>Downloads</a>
+            <a href="premium.html" class="action-item"><i class="fa-solid fa-crown"></i>Premium</a>
+            <a href="settings.html" class="action-item"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="edit-channel.html" class="action-item"><i class="fa-solid fa-pen-to-square"></i>Edit</a>
+        </div>
+
+        <div class="menu-list">
+            <div class="menu-item" onclick="openModal('switchModal')"><i class="fa-solid fa-arrows-rotate"></i>Switch Account</div>
+            <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-shield-halved"></i>Nexora Account</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-user-secret"></i>Turn on Incognito</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-share-nodes"></i>Share Channel</a>
+        </div>
+
+        <div class="playlist-box">
+            <span class="playlist-title">Playlists</span>
+            <a href="watch-later.html" class="menu-item">
+                <div class="thumb-small"><i class="fa-solid fa-clock"></i></div> Watch Later
+            </a>
+            <a href="liked-videos.html" class="menu-item">
+                <div class="thumb-small"><i class="fa-solid fa-thumbs-up"></i></div> Liked Videos
+            </a>
+        </div>
+    </div>
+
+    <div id="switchModal" class="modal-overlay" onclick="closeModal('switchModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <b style="font-size:18px; display:block; margin-bottom:20px;">Accounts</b>
+            <div style="display:flex; align-items:center; gap:15px; padding:12px; background:rgba(255,255,255,0.03); border-radius:15px; margin-bottom:15px;">
+                <div style="width:35px; height:35px; border-radius:50%; background:var(--accent-blue); color:black; display:flex; align-items:center; justify-content:center; font-weight:bold;">A</div>
+                <div><div style="font-size:14px; font-weight:600;">Aapka Channel</div><div style="font-size:11px; color:#888;">user@nex.io</div></div>
+                <i class="fa-solid fa-circle-check" style="margin-left:auto; color:var(--accent-blue);"></i>
+            </div>
+            <button class="btn-option btn-primary" onclick="openModal('loginModal'); closeModal('switchModal')">Login Existing Account</button>
+            <button class="btn-option btn-outline" onclick="openModal('signUpModal'); closeModal('switchModal')">Create New Nexora ID</button>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay" onclick="closeModal('loginModal')"><div class="modal-content" onclick="event.stopPropagation()"><b style="display:block; margin-bottom:20px;">Login to @nex.io</b><input type="text" placeholder="Username" class="nex-input"><input type="password" placeholder="Password" class="nex-input"><button class="btn-option btn-primary">Login</button></div></div>
+
+    <div id="signUpModal" class="modal-overlay" onclick="closeModal('signUpModal')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <b style="display:block; margin-bottom:20px;">Create Nexora ID</b>
+            <input type="text" placeholder="Full Name" class="nex-input">
+            <div style="display:flex; align-items:center; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); border-radius:12px; padding-right:15px; margin-bottom:12px;"><input type="text" placeholder="Username" style="flex:1; padding:14px; border:none; background:transparent; color:white; outline:none;"><b style="color:var(--accent-blue)">@nex.io</b></div>
+            <input type="password" placeholder="Password" class="nex-input">
+            <button class="btn-option btn-primary">Create Account</button>
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <nav class="footer-nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+            <a href="reels.html"><i class="fa-solid fa-clapperboard"></i></a>
+            <a href="upload.html" class="plus-btn"><i class="fa-solid fa-plus"></i></a>
+            <a href="subscription.html"><i class="fa-solid fa-gem"></i></a>
+            <a href="profile.html" style="color:white"><i class="fa-solid fa-user"></i></a>
+        </nav>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
+</body>
+</html>

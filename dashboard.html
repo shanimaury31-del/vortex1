@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nexora - Creator Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #020617;
+            --card: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #3b82f6;
+            --success: #10b981;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; background: var(--bg); color: white; font-family: 'Inter', sans-serif; }
+
+        /* --- Top Bar --- */
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px; background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(15px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border);
+        }
+        .user-meta { display: flex; align-items: center; gap: 12px; }
+        .user-meta img { width: 35px; height: 35px; border-radius: 12px; border: 1px solid var(--border); }
+        .user-meta span { font-weight: 700; font-size: 15px; }
+
+        /* --- Analytics Overview --- */
+        .container { padding: 20px; }
+        
+        .section-title { font-size: 18px; font-weight: 800; margin-bottom: 20px; color: var(--accent); }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        
+        .stat-card {
+            background: var(--card); border: 1px solid var(--border);
+            padding: 20px; border-radius: 24px; position: relative; overflow: hidden;
+        }
+        .stat-card i { position: absolute; right: -10px; bottom: -10px; font-size: 50px; opacity: 0.05; }
+        .stat-label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 5px; }
+        .stat-value { font-size: 20px; font-weight: 800; }
+        .trend { font-size: 10px; color: var(--success); margin-left: 5px; }
+
+        /* --- Wallet Card (Monetization Preview) --- */
+        .wallet-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--accent); padding: 25px; border-radius: 25px;
+            margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+        }
+        .wallet-info h4 { margin: 0; font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+        .wallet-info h2 { margin: 5px 0 0; font-size: 28px; font-weight: 900; }
+        .withdraw-btn {
+            background: white; color: black; border: none; padding: 10px 20px;
+            border-radius: 15px; font-weight: 700; font-size: 13px; cursor: pointer;
+        }
+
+        /* --- Quick Actions --- */
+        .actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
+        .action-item {
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            background: var(--card); padding: 15px 10px; border-radius: 20px;
+            border: 1px solid var(--border); cursor: pointer; transition: 0.3s;
+        }
+        .action-item:active { transform: scale(0.9); background: var(--accent); }
+        .action-item i { font-size: 20px; }
+        .action-item span { font-size: 11px; font-weight: 600; }
+
+        /* --- Recent Videos List --- */
+        .video-strip { background: var(--card); border-radius: 25px; border: 1px solid var(--border); padding: 10px; }
+        .v-row {
+            display: flex; align-items: center; gap: 15px; padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .v-row:last-child { border: none; }
+        .v-thumb { width: 80px; aspect-ratio: 16/9; background: #1e293b; border-radius: 10px; }
+        .v-info { flex: 1; }
+        .v-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; display: block; }
+        .v-stats { font-size: 11px; color: #64748b; display: flex; gap: 10px; }
+
+        /* Bottom Nav Fix */
+        .nav-spacer { height: 80px; }
+    </style>
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="user-meta">
+        <img src="https://via.placeholder.com/100" alt="Avatar">
+        <span>Hi, Nexora Creator!</span>
+    </div>
+    <div class="glass-icon" style="font-size: 20px;"><i class="fa-solid fa-gear"></i></div>
+</header>
+
+<div class="container">
+    
+    <div class="wallet-card">
+        <div class="wallet-info">
+            <h4>Estimated Revenue</h4>
+            <h2>$0.00</h2>
+        </div>
+        <button class="withdraw-btn" onclick="location.href='wallet.html'">Wallet</button>
+    </div>
+
+    <div class="section-title">Channel Analytics (28 Days)</div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total Views</span>
+            <div class="stat-value">0 <span class="trend">+0%</span></div>
+            <i class="fa-solid fa-eye"></i>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Watch Time (Hrs)</span>
+            <div class="stat-value">0.0 <span class="trend">+0%</span></div>
+            <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Subscribers</span>
+            <div class="stat-value">0 <span class="trend">+0</span></div>
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Impressions</span>
+            <div class="stat-value">0 <span class="trend">+0%</span></div>
+            <i class="fa-solid fa-chart-line"></i>
+        </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="actions-row">
+        <div class="action-item" onclick="location.href='upload.html'">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Upload</span>
+        </div>
+        <div class="action-item" onclick="location.href='edit-channel.html'">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Edit Profile</span>
+        </div>
+        <div class="action-item">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>Comments</span>
+        </div>
+    </div>
+
+    <div class="section-title">Recent Videos</div>
+    <div class="video-strip">
+        <div style="padding: 30px; text-align: center; color: #64748b;">
+            <i class="fa-solid fa-clapperboard" style="font-size: 30px; margin-bottom: 10px; display: block;"></i>
+            <span style="font-size: 13px;">No videos uploaded yet.</span>
+        </div>
+    </div>
+
+    <div class="nav-spacer"></div>
+</div>
+
+</body>
+</html>
